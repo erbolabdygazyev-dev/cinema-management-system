@@ -27,3 +27,18 @@ def add_hall(halls):
     }
     halls.append(hall)
     print(f"Кинозал '{name}' (ID: {new_id}) успешно добавлен!")
+
+def show_halls(halls):
+    if not halls:
+        print("Список кинозалов пуст.")
+        return
+
+    print("\n--- Список кинозалов ---")
+    for hall in halls:
+        capacity = hall["rows"] * hall["seats_per_row"]
+        print(
+            f"ID: {hall['id']} | {hall['name']} | "
+            f"Рядов: {hall['rows']}, мест в ряду: {hall['seats_per_row']} "
+            f"(Вместимость: {capacity} мест)"
+        )
+
