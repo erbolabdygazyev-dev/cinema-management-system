@@ -58,7 +58,6 @@ def add_session(sessions, movies, halls):
 
     print("сеанс добавлен")
 
-git add
 
 
 
