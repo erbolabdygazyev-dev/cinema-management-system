@@ -1,7 +1,22 @@
 def add_hall(halls):
-    name = input("Введите название зала: ")
-    rows = int(input("Введите количество рядов: "))
-    seats_per_row = int(input("Введите количество мест в каждом ряду: "))
+    name = input("Введите название зала: ").strip()
+    if name == "":
+        print("Ошибка: название зала не должно быть пустым!")
+        return
+
+    rows_str = input("Введите количество рядов: ")
+    seats_str = input("Введите количество мест в каждом ряду: ")
+
+    if not rows_str.isdigit() or not seats_str.isdigit():
+        print("Ошибка: количество рядов и мест должно быть положительным числом!")
+        return
+
+    rows = int(rows_str)
+    seats_per_row = int(seats_str)
+
+    if rows <= 0 or seats_per_row <= 0:
+        print("Ошибка: количество рядов и мест должно быть больше нуля!")
+        return
 
     hall = {
         "id": len(halls) + 1,
@@ -10,20 +25,7 @@ def add_hall(halls):
         "seats_per_row": seats_per_row
     }
     halls.append(hall)
-    print("Зал добавлен!")
-def add_hall(halls):
-    name = input("Введите название зала: ")
-    rows = int(input("Введите количество рядов: "))
-    seats_per_row = int(input("Введите количество мест в каждом ряду: "))
-
-    hall = {
-        "id": len(halls) + 1,
-        "name": name,
-        "rows": rows,
-        "seats_per_row": seats_per_row
-    }
-    halls.append(hall)
-    print("Зал добавлен!")
+    print(f"Зал '{name}' успешно добавлен!")
 
 
 def show_halls(halls):
